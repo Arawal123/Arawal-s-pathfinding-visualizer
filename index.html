@@ -10,14 +10,14 @@
      <nav class="navbar navbar-inverse">
        <div class="container-fluid">
          <div class="navbar-header">
-           <a id="refreshButton" class="navbar-brand" href="#">Pathfinding Visualizer</a>
+           <a id="refreshButton" class="navbar-brand" href="#">Arawal's Pathfinding Visualizer</a>
          </div>
          <ul class="nav navbar-nav">
            <li class="dropdown">
              <a class="dropdown-toggle" data-toggle="dropdown" href="#">Algorithms
              <span class="caret"></span></a>
              <ul class="dropdown-menu">
-               <li id='startButtonDijkstra' class="is-active"><a href="#">Dijkstra's Algorithm</a></li>
+               <li id='startButtonDijkstra'><a href="#">Dijkstra's Algorithm</a></li>
                <li id='startButtonAStar2'><a href="#">A* Search</a></li>
                <li id='startButtonGreedy'><a href="#">Greedy Best-first Search</a></li>
                <li id='startButtonAStar'><a href="#">Swarm Algorithm</a></li>
@@ -39,7 +39,7 @@
                <li id='startStairDemonstration'><a href="#">Simple Stair Pattern</a></li>
              </ul>
            </li>
-          <li id='startButtonAddObject'><a href="#">Add Stop</a></li>
+           <li id='startButtonAddObject'><a href="#">Add Bomb</a></li>
            <li id='startButtonStart'><button id="actualStartButton" class="btn btn-default navbar-btn" type="button">Visualize!</button></li>
            <li id='startButtonClearBoard'><a href="#">Clear Board</a></li>
            <li id='startButtonClearWalls'><a href="#">Clear Walls &amp; Weights</a></li>
@@ -58,9 +58,10 @@
      </nav>
    </div>
     <div id="tutorial">
-      <h3>Pathfinding Visualizer - web programming project!</h3>
-      <h4>Developed by : Arawal shukla</h4>
-      <h6>This short tutorial will walk through all of the features of this application.</h6>
+      <h3>Welcome to Pathfinding Visualizer!</h3>
+      <h4>This is my project for Digital Assignment 2!</h4>
+      <h4>Submitted to : Dr. K. Uma Maheshwari</h4>
+      <h6>This short tutorial will walk you through all of the features of this application.</h6>
       <p>If you want to dive right in, feel free to press the "Skip Tutorial" button below. Otherwise, press "Next"!</p>
       <div id="tutorialCounter">1/9</div>
       <img id="mainTutorialImage" src="public/styling/c_icon.png">
@@ -76,9 +77,9 @@
           <li>
             <div class="target"></div>Target Node</li>
           <li id="bombLegend">
-            <div class="object"></div>Stop Node</li>
+            <div class="object"></div>Bomb Node</li>
           <li id="weightLegend">
-            <div class="borderlessWeight"></div>Warning/Avoid Node</li>
+            <div class="borderlessWeight"></div>Weight Node</li>
           <li>
             <div class="unvisited"></div>Unvisited Node</li>
           <li>
@@ -90,51 +91,10 @@
         </ul>
       </div>
       <div id="algorithmDescriptor">Pick an algorithm and visualize it!</div>
-      <div id="gridLayout">
-        <button id="dashboardToggle" class="dashboard-toggle" type="button" aria-expanded="true" aria-controls="dashboard">Collapse Sidebar</button>
-        <div id="gridPanel">
-          <table id='board'></table>
-        </div>
-        <aside id="dashboard">
-          <div class="dashboard-section">
-            <div class="dashboard-header">
-              <h4>Impact &amp; Metrics</h4>
-              <div class="dashboard-subtitle">Active Algorithm: <span id="dashboardAlgorithm">Not Selected</span></div>
-            </div>
-            <div class="metric-row">
-              <span>Total path length</span>
-              <span id="metricPathLength">--</span>
-            </div>
-            <div class="metric-row">
-              <span>Estimated time</span>
-              <span id="metricEstimatedTime">--</span>
-            </div>
-            <div class="metric-row">
-              <span>Risk score</span>
-              <span id="metricRiskScore">--</span>
-            </div>
-            <div class="metric-row">
-              <span>Vs baseline</span>
-              <span id="metricBaselineComparison">--</span>
-            </div>
-            <div id="metricStatus" class="metric-status">Run a visualization to populate metrics.</div>
-          </div>
-          <div class="dashboard-section">
-            <h4>Scenario Presets</h4>
-            <div id="presetButtons" class="preset-buttons">
-              <button class="btn btn-default preset-flood" data-preset-id="flood-evacuation" type="button">Flood Evacuation</button>
-              <button class="btn btn-default preset-emergency" data-preset-id="emergency-response" type="button">Emergency Response</button>
-              <button class="btn btn-default" data-preset-id="accessibility-routing" type="button">Accessibility Routing</button>
-            </div>
-            <div class="dashboard-subtitle">Recommendation: <span id="scenarioRecommendation">Select a preset to view guidance.</span></div>
-          </div>
-        </aside>
-      </div>
+      <table id='board'/>
     </div>
   </body>
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
   <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
-  <script src="public/browser/scenarioPresets.js"></script>
-  <script src="public/browser/sidebarToggle.js"></script>
   <script src='public/browser/bundle.js'></script>
 </html>
