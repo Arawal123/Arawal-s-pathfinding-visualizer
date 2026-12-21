@@ -290,7 +290,10 @@
 #algorithmDescriptor {
   text-align: center;
   color: #34495e;
-  padding: 15px 25px 15px 25px;
+  height: 61px;
+  padding: 0 12px;
+  line-height: 1.3;
+  align-content: center;
 }
 
 #mainText > ul li {
@@ -305,6 +308,7 @@
 }
 
 #mainGrid{
+  width: 100%;
   position: absolute;
   z-index: 1;
 }
@@ -439,7 +443,7 @@
 #board td{
   /*border: 1px solid rgb(175, 216, 248);*/
   width: 25px;
-  height: 25px;
+  height: var(--row-height, 25px);
 }
 
 #startButtonStart {
@@ -7106,3 +7110,13 @@ footer p {
 
 }
 /*# sourceMappingURL=flat-ui.css.map */
+
+@media (max-width: 767px) {
+  #navbarDiv .navbar-nav {
+    margin-inline: 0;
+  }
+  #navbarDiv .open .dropdown-menu {
+    position: absolute;
+    background-color: #34495e;
+  }
+}

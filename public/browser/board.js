@@ -1088,11 +1088,24 @@ Board.prototype.toggleButtons = function() {
 }
 
 // Measure below the toolbar, legend and description, including their spacing.
-const boardTop = document.getElementById("board").getBoundingClientRect().top + window.scrollY;
-const height = Math.max(1, Math.floor((window.innerHeight - boardTop - 1) / 25));
+const grid = document.getElementById("board");
+function availableHeight() {
+  return window.innerHeight - grid.getBoundingClientRect().top - window.scrollY - 1;
+}
+const height = Math.max(1, Math.floor(availableHeight() / 25));
 const width = Math.floor((document.documentElement.clientWidth - 11) / 25);
 let newBoard = new Board(height, width)
 newBoard.initialise();
+
+// Keep the same nodes when the window, fonts or toolbar change size.
+function fitRows() {
+  const rowHeight = Math.max(1, Math.min(25, Math.floor(availableHeight() / height)));
+  grid.style.setProperty("--row-height", rowHeight + "px");
+}
+window.addEventListener("resize", fitRows);
+const layoutObserver = new ResizeObserver(fitRows);
+layoutObserver.observe(document.getElementById("navbarDiv"));
+layoutObserver.observe(document.getElementById("mainText"));
 
 window.onkeydown = (e) => {
   newBoard.keyDown = e.keyCode;
